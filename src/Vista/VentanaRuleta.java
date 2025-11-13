@@ -3,7 +3,7 @@ package Vista;
 import Controlador.RuletaController;
 import Modelo.TipoApuesta;
 import Modelo.Usuario;
-import Modelo.Resultado; // Importar Resultado
+import Modelo.Resultado;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -85,7 +85,6 @@ public class VentanaRuleta extends JFrame {
 
     private void setupListeners() {
         addWindowListener(new WindowAdapter() {
-            @Override
             public void windowClosing(WindowEvent windowEvent) {
                 ventanaAnterior.setVisible(true);
                 if (ventanaAnterior instanceof VentanaMenu) {
@@ -136,12 +135,10 @@ public class VentanaRuleta extends JFrame {
 
     private void ejecutarRonda(TipoApuesta tipoApuesta, int monto) {
         try {
-            // Capturamos el objeto Resultado completo
             Resultado resultado = ruletaController.jugarRonda(tipoApuesta, monto);
 
             refrescarSaldo();
 
-            // CORRECCIÓN DE VISUALIZACIÓN: Usar los getters del objeto Resultado
             etiquetaResultado.setText("Ronda Finalizada. Número " + resultado.getNumeroGanador() + " (" + resultado.getColorGanador() + ")");
 
             etiquetaMensaje.setText(resultado.isAcierto() ? "¡Felicidades, ganaste!" : "Lo siento, perdiste.");

@@ -11,7 +11,6 @@ public class SessionController {
     private final List<Usuario> usuarios;
     private static final String ARCHIVO_USUARIOS = "usuario.ser";
 
-    // El constructor usa el flag booleano de retorno para evitar sobrescribir usuarios
     public SessionController() {
         this.usuarios = new ArrayList<>();
 
@@ -24,18 +23,17 @@ public class SessionController {
         }
     }
 
-    // ÚNICA VERSIÓN DEL MÉTODO: Retorna boolean para controlar la sobrescritura
     private boolean cargarUsuarios() {
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(ARCHIVO_USUARIOS))) {
             List<Usuario> loadedUsers = (List<Usuario>) ois.readObject();
             this.usuarios.clear();
             this.usuarios.addAll(loadedUsers);
-            return true; // Éxito en la carga
+            return true;
         } catch (FileNotFoundException e) {
-            return false; // El archivo no existe
+            return false;
         } catch (IOException | ClassNotFoundException e) {
             e.printStackTrace();
-            return false; // Falló la lectura
+            return false;
         }
     }
 

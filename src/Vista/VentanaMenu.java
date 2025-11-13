@@ -66,7 +66,7 @@ public class VentanaMenu extends JFrame {
 
         botonCerrarSesion.addActionListener(e -> {
             sessionController.cerrarSesion();
-            sessionController.guardarUsuarios(); // GUARDA ANTES DE SALIR
+            sessionController.guardarUsuarios();
             dispose();
             System.exit(0);
         });

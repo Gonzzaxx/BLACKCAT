@@ -43,8 +43,6 @@ public class VentanaEstadisticas extends JFrame {
     }
 
     private void cargarEstadisticas() {
-        // En I.06 se implementaría la clase Modelo.Estadisticas y se llamaría aquí.
-        // Por ahora, solo listamos el historial de resultados (I.05).
 
         List<Resultado> historial = resultadoController.getHistorialDelUsuarioActual();
         StringBuilder sb = new StringBuilder();

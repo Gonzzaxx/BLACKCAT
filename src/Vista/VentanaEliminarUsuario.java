@@ -7,7 +7,7 @@ import java.awt.*;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
-public class VentanaEliminarUsuario extends JFrame { // Extiende JFrame
+public class VentanaEliminarUsuario extends JFrame {
 
     private final JLabel lblMensaje = new JLabel("Ingresa tu contraseña para confirmar:");
     private final JPasswordField txtClave = new JPasswordField();
@@ -15,7 +15,7 @@ public class VentanaEliminarUsuario extends JFrame { // Extiende JFrame
 
     private final JFrame ventanaAnterior;
     private final Usuario usuarioActual;
-    private final SessionController sessionController; // Inyección
+    private final SessionController sessionController;
 
     public VentanaEliminarUsuario(JFrame ventanaAnterior, Usuario usuarioActual, SessionController sessionController) {
         super("Eliminar Cuenta");
@@ -64,16 +64,13 @@ public class VentanaEliminarUsuario extends JFrame { // Extiende JFrame
             );
 
             if (confirmacion == JOptionPane.YES_OPTION) {
-                // Delegamos la eliminación al SessionController
                 sessionController.eliminarUsuario(usuarioActual);
 
                 JOptionPane.showMessageDialog(this, "Tu cuenta ha sido eliminada.", "Cuenta Eliminada", JOptionPane.INFORMATION_MESSAGE);
 
                 dispose();
                 ventanaAnterior.dispose();
-                // Volvemos a iniciar el login
-                // NOTA: Para no depender de crear VentanaLogin aquí, el Launcher es quien la crea.
-                System.exit(0); // Cerramos la aplicación
+                System.exit(0);
             }
         } else {
             JOptionPane.showMessageDialog(this, "Contraseña incorrecta.", "Error de Contraseña", JOptionPane.ERROR_MESSAGE);

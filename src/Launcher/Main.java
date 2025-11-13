@@ -18,15 +18,12 @@ public class Main {
         }
 
         SwingUtilities.invokeLater(() -> {
-            // 1. Crear instancias del Modelo
             Ruleta ruleta = new Ruleta();
 
-            // 2. Crear instancias de los Controladores (Inyección de Dependencia)
             SessionController sessionController = new SessionController();
             RuletaController ruletaController = new RuletaController(ruleta, sessionController);
             ResultadoController resultadoController = new ResultadoController(sessionController);
 
-            // 3. Iniciar la primera Vista, inyectando todas las dependencias
             new VentanaLogin(sessionController, ruletaController, resultadoController).mostrarVentana();
         });
     }

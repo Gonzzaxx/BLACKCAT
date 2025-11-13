@@ -17,7 +17,6 @@ public class RuletaController {
         this.sessionController = sessionController;
     }
 
-    // Retorna el objeto Resultado completo
     public Resultado jugarRonda(TipoApuesta tipoApuesta, int monto) {
         if (!sessionController.hayUsuario()) {
             throw new IllegalStateException("Debe haber un usuario autenticado para jugar.");
@@ -31,7 +30,6 @@ public class RuletaController {
         int numeroGanador = ruleta.girarRuleta();
         boolean acierto = ruleta.evaluarResultado(numeroGanador, tipoApuesta);
 
-        // Lógica de Ganancia
         int ganancia = 0;
         if (acierto) {
             ganancia = (tipoApuesta == TipoApuesta.VERDE) ? (monto * 35) : (monto * 1);
@@ -40,7 +38,6 @@ public class RuletaController {
             usuario.setSaldo(usuario.getSaldo() - monto);
         }
 
-        // Determinar color para el registro
         String colorGanador;
         if (numeroGanador == 0) {
             colorGanador = "VERDE";
